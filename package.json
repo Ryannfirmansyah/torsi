@@ -1,0 +1,34 @@
+{
+  "name": "torsi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maintenance management for industrial plants: assets, preventive schedules, work orders, spare parts and reliability metrics.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,yellow \"npm run dev -w server\" \"npm run dev -w web\"",
+    "seed": "npm run seed -w server --",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "test:e2e": "playwright test",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w web",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
