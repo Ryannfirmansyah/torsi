@@ -1,0 +1,344 @@
+/* Colours come from the engine room: painted machine green, cool concrete,
+   the yellow of safety markings and the red of a stop button. */
+:root {
+  --floor: #e9eeeb;
+  --panel: #ffffff;
+  --ink: #14211b;
+  --quiet: #54645c;
+  --line: #cbd5cf;
+  --line-strong: #8fa198;
+  --machine: #1f6350;
+  --machine-deep: #123a2e;
+  --machine-pale: #d8e7e0;
+  --safety: #f0b400;
+  --safety-ink: #7a5600;
+  --stop: #c62f1b;
+  --stop-pale: #fae3df;
+
+  --text: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --plate: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --rail: 208px;
+  --radius: 4px;
+
+  color-scheme: light;
+  accent-color: var(--machine);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--text);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--plate);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: var(--machine);
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--safety);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--machine-deep);
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.muted {
+  color: var(--quiet);
+}
+
+.late {
+  color: var(--stop);
+  font-weight: 600;
+}
+
+.low {
+  color: var(--safety-ink);
+  font-weight: 600;
+}
+
+.end {
+  text-align: right;
+}
+
+.hidden,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip:focus {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  background: var(--panel);
+}
+
+/* ---------- Frame ---------- */
+
+.frame {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px 12px;
+  overflow-y: auto;
+  background: var(--machine-deep);
+  color: #dbe8e1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 1.45rem/1 var(--plate);
+}
+
+.rail .brand {
+  padding: 0 8px 20px;
+  color: #fff;
+}
+
+.rail nav {
+  flex: 1;
+}
+
+.rail nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.rail nav a:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.rail nav a[aria-current="page"] {
+  background: var(--machine);
+  color: #fff;
+}
+
+.rail svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.report {
+  margin: 20px 0;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--safety);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.report:hover {
+  background: #ffc933;
+}
+
+.me {
+  padding: 14px 8px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.me button {
+  margin: 6px 14px 0 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.rail :focus-visible {
+  box-shadow: none;
+}
+
+main {
+  width: 100%;
+  max-width: 1320px;
+  padding: 32px clamp(16px, 3vw, 44px) 64px;
+}
+
+.loading {
+  padding: 40px 0;
+  color: var(--quiet);
+}
+
+@media (max-width: 860px) {
+  .frame {
+    display: block;
+  }
+
+  .rail {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    padding: 10px 16px;
+  }
+
+  .rail .brand {
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .report {
+    margin: 0;
+    padding: 9px 11px;
+    white-space: nowrap;
+  }
+
+  .me {
+    flex: none;
+    white-space: nowrap;
+    padding: 0;
+    border: 0;
+  }
+
+  .me p {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .me button {
+    margin: 0 0 0 6px;
+    padding: 9px 2px;
+  }
+
+  /* The pages move to the bottom edge, where a thumb can reach them. */
+  .rail nav {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--machine-deep);
+  }
+
+  .rail nav ul {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .rail nav a {
+    flex-direction: column;
+    gap: 3px;
+    height: 100%;
+    padding: 8px 2px 7px;
+    border-radius: 0;
+    font: 500 0.75rem/1.1 var(--plate);
+    text-align: center;
+  }
+
+  .rail nav a[aria-current="page"] {
+    box-shadow: inset 0 3px var(--safety);
+  }
+
+  main {
+    padding-top: 20px;
+    padding-bottom: 104px;
+  }
+}
